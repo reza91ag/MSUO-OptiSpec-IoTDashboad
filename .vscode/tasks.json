@@ -1,0 +1,108 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MSUO: Debug Build",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "--disable-build-servers",
+        "-c",
+        "Debug",
+        "-p:MSUOSkipPrerequisites=true"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "MSUO: Modular Build",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Scripts/Publish-MSUOModular.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "MSUO: Standalone Build",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "publish",
+        "--disable-build-servers",
+        "-c",
+        "Release",
+        "-r",
+        "win-x64",
+        "--self-contained",
+        "false",
+        "-p:MSUOPublishStandalone=true",
+        "-p:MSUOSkipPrerequisites=true",
+        "-p:MSUOSkipAppPlacement=true",
+        "-p:MSUOSkipRuntimeInstall=true",
+        "-p:CopyLocalLockFileAssemblies=true"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "MSUO: Cleanup",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Scripts/Stop-MSUO.ps1",
+        "-ProjectRoot",
+        "${workspaceFolder}",
+        "-Mode",
+        "Debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/.."
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "clear": true,
+        "close": true
+      }
+    },
+    {
+      "label": "MSUO: Install or Repair Prerequisites",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/setup/Install-Prerequisites.ps1",
+        "-Force"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

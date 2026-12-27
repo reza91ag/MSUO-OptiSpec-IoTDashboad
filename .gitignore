@@ -1,0 +1,8 @@
+bin/
+obj/
+.msuo/
+
+/config.json
+/src.zip
+/bin/
+/obj/

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>MyApplication</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSUO.Kernel" Version="0.1.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove=".msuo\**\*.cs" />
+    <None Remove=".msuo\**\*" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+<!-- Milestone 3: Automatic DLL placement -->
+
+  <PropertyGroup>
+    <!-- Generated app uses runtime copied by the MSUO.Kernel NuGet build target. -->
+    <MSUOConfigPath>$(MSBuildProjectDirectory)\.msuo\runtime\config.json</MSUOConfigPath>
+  </PropertyGroup>
+
+  <Target Name="PlaceMSUODeveloperApp" AfterTargets="Build" DependsOnTargets="MSUOInstallRuntime" Condition="'$(DesignTimeBuild)' != 'true' and '$(MSUOSkipAppPlacement)' != 'true'">
+
+    <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\Scripts\Place-MSUOApp.ps1&quot; -ConfigPath &quot;$(MSUOConfigPath)&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)&quot; -SourceDll &quot;$(TargetPath)&quot;" />
+
+  </Target>
+</Project>

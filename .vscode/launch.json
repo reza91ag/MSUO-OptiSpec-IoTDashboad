@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MSUO: Debug Build",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/.msuo/runtime/MSUO-Kernel.dll",
+      "cwd": "${workspaceFolder}/.msuo/runtime",
+      "preLaunchTask": "MSUO: Debug Build",
+      "justMyCode": false,
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "postDebugTask": "MSUO: Cleanup",
+      "logging": {
+          "exceptions": false
+      }
+    }
+  ]
+}
